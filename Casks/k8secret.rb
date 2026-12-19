@@ -1,6 +1,6 @@
 cask "k8secret" do
-  version "0.7.0"
-  sha256 "8a97084c9ed90f3a9196be7265acf4f58484916f97dce62a476ac4770532cdcb"
+  version "0.7.1"
+  sha256 "c69091beefbbd126e8a7255c8ae33cbb2f26ac48730c189a921372fc43f746b6"
 
   url "https://github.com/jai-bhardwaj/k8secret/releases/download/v#{version}/K8Secret-#{version}.dmg"
   name "K8Secret"
