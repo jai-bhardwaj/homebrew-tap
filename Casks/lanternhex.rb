@@ -1,6 +1,6 @@
 cask "lanternhex" do
-  version "0.7.3"
-  sha256 "70ebddbb4fa5adb60fd93bbc0bfd456363a239b04525a5728b262337de540f4e"
+  version "0.7.4"
+  sha256 "66abd3d767f072413101d517cef0b8206477ee32720ef96efd23efe6775c6213"
 
   url "https://github.com/jai-bhardwaj/lanternhex/releases/download/v#{version}/Lanternhex-#{version}.dmg"
   name "Lanternhex"
