@@ -1,6 +1,6 @@
 cask "k8secret" do
-  version "0.7.1"
-  sha256 "c69091beefbbd126e8a7255c8ae33cbb2f26ac48730c189a921372fc43f746b6"
+  version "0.7.2"
+  sha256 "b3cc75ee5a72fed67d3fa84ad5a905b479d0ec081d6b1640977da762b3e4726a"
 
   url "https://github.com/jai-bhardwaj/k8secret/releases/download/v#{version}/K8Secret-#{version}.dmg"
   name "K8Secret"
@@ -36,12 +36,15 @@ cask "k8secret" do
   end
 
   zap trash: [
+    "~/Library/Caches/com.sujalsharma.k8secret",
+    "~/Library/HTTPStorages/com.sujalsharma.k8secret",
+    "~/Library/HTTPStorages/com.sujalsharma.k8secret.binarycookies",
     "~/Library/Preferences/com.sujalsharma.k8secret.plist",
     "~/Library/Saved Application State/com.sujalsharma.k8secret.savedState",
   ]
 
   caveats <<~EOS
-    K8Secret is ad-hoc signed — integrity is verified by the sha256 in this
+    K8Secret is ad-hoc signed and not notarized — integrity is verified by the sha256 in this
     cask, which matches release/latest.json in the main repo. The app updates
     itself (sha256-gated); `brew upgrade` will also work but isn't required.
   EOS
