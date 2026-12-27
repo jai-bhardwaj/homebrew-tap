@@ -1,6 +1,6 @@
 cask "lanternhex" do
-  version "0.7.4"
-  sha256 "66abd3d767f072413101d517cef0b8206477ee32720ef96efd23efe6775c6213"
+  version "0.7.5"
+  sha256 "db30b290ec50f796a4944b4d485993f86ae4d67f50a1c3b18855a1060db0bb1a"
 
   url "https://github.com/jai-bhardwaj/lanternhex/releases/download/v#{version}/Lanternhex-#{version}.dmg"
   name "Lanternhex"
@@ -25,14 +25,17 @@ cask "lanternhex" do
   # Without this, Gatekeeper would refuse the first launch outright.
   #
   # must_succeed: false because this must never be able to fail an install.
-  # `xattr -dr` exits non-zero when the path isn't there — a different --appdir,
-  # an app the user moved — and a failed postflight aborts the whole install for
-  # something entirely recoverable. Worst case without it is one Gatekeeper
-  # prompt on first launch; worst case with it is no app at all.
-  postflight do
-    system_command "/usr/bin/xattr",
-                   args:         ["-dr", "com.apple.quarantine", "#{appdir}/Lanternhex.app"],
-                   must_succeed: false
+  # `xattr -dr` exits non-zero when the path isn't there (an app the user moved),
+  # and a failed step aborts the whole install for something entirely
+  # recoverable. Worst case without it is one Gatekeeper prompt on first launch;
+  # worst case with it is no app at all.
+  #
+  # {{appdir}} is Homebrew's own placeholder, filled in at install time. This
+  # needs Homebrew 6.0.16 (August 2026) or newer; `brew update` brings it.
+  postflight_steps do
+    run "/usr/bin/xattr",
+        args:         ["-dr", "com.apple.quarantine", "{{appdir}}/Lanternhex.app"],
+        must_succeed: false
   end
 
   zap trash: [
